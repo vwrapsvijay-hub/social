@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vwraps Sikar</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Exo+2:ital,wght@0,300;0,400;0,700;0,900;1,900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1137;
+    --surface: #151a5a;
+    --surface2: #1a1f6e;
+    --accent: #4f8aff;
+    --accent2: #7eb3ff;
+    --gold: #c8d8ff;
+    --slate: #6b7097;
+    --text: #e8ecf5;
+    --muted: #8a90b8;
+    --insta: #e1306c;
+    --fb: #1877f2;
+    --yt: #ff4040;
+    --yt-shorts: #ff6b35;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, width 0.2s, height 0.2s;
+    opacity: 0.6;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative;
+    text-align: center;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(31,45,138,0.7) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(79,138,255,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 20% 70%, rgba(26,31,110,0.5) 0%, transparent 60%);
+  }
+
+  /* Animated lines */
+  .grid-lines {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(79,138,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,138,255,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridMove 20s linear infinite;
+  }
+  @keyframes gridMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 60px 60px; }
+  }
+
+  /* Diagonal slash accent */
+  .slash {
+    position: absolute;
+    top: 0; right: -10%;
+    width: 45%; height: 100%;
+    background: linear-gradient(135deg, transparent 40%, rgba(79,138,255,0.07) 40%, rgba(126,179,255,0.04) 70%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    background: rgba(79,138,255,0.12);
+    border: 1px solid rgba(79,138,255,0.35);
+    padding: 0.4rem 1.2rem;
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-logo {
+    position: relative; z-index: 2;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero-logo h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 18vw, 14rem);
+    letter-spacing: 0.02em;
+    line-height: 0.9;
+    background: linear-gradient(135deg, #e8ecf5 0%, #7eb3ff 40%, #4f8aff 80%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 80px rgba(79,138,255,0.5));
+  }
+
+  .hero-logo .city {
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(1rem, 3.5vw, 2.2rem);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.9;
+    margin-top: -0.3rem;
+    display: block;
+  }
+
+  .hero-divider {
+    width: 120px; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+    margin: 2rem auto;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-sub {
+    font-size: clamp(0.9rem, 2vw, 1.15rem);
+    font-weight: 500;
+    color: rgba(232,236,245,0.65);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    max-width: 500px;
+    line-height: 1.7;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.8s 0.55s ease both;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 1rem 3rem;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    border: none;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .cta-btn::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .cta-btn:hover { background: var(--accent2); transform: translateY(-2px); box-shadow: 0 10px 40px rgba(79,138,255,0.45); }
+  .cta-btn:hover::after { opacity: 1; }
+
+  /* Scroll indicator */
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    z-index: 2;
+    animation: fadeUp 1s 1s ease both;
+  }
+  .scroll-hint .line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+    50% { opacity: 1; transform: scaleY(1); }
+  }
+
+  /* Section */
+  .section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::before {
+    content: ''; width: 30px; height: 1px; background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  /* Social Cards */
+  .social-section {
+    padding: 5rem 2rem 8rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .social-section::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(79,138,255,0.5), transparent);
+  }
+
+  .social-grid {
+    max-width: 1100px;
+    margin: 3rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .social-card {
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: flex-start;
+    padding: 2rem;
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.06);
+    text-decoration: none;
+    color: var(--text);
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  }
+
+  .social-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .social-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .social-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.15); }
+  .social-card:hover::before { opacity: 1; }
+  .social-card:hover::after { transform: scaleX(1); }
+
+  /* Platform-specific colors */
+  .card-instagram::before { background: radial-gradient(ellipse at bottom left, rgba(225,48,108,0.12) 0%, transparent 70%); }
+  .card-instagram::after { background: linear-gradient(90deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+  .card-instagram .card-icon { background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+
+  .card-facebook::before { background: radial-gradient(ellipse at bottom left, rgba(24,119,242,0.12) 0%, transparent 70%); }
+  .card-facebook::after { background: var(--fb); }
+  .card-facebook .card-icon { background: var(--fb); }
+
+  .card-youtube::before { background: radial-gradient(ellipse at bottom left, rgba(255,0,0,0.12) 0%, transparent 70%); }
+  .card-youtube::after { background: var(--yt); }
+  .card-youtube .card-icon { background: var(--yt); }
+
+  .card-shorts::before { background: radial-gradient(ellipse at bottom left, rgba(255,85,0,0.12) 0%, transparent 70%); }
+  .card-shorts::after { background: linear-gradient(90deg, var(--yt), var(--yt-shorts)); }
+  .card-shorts .card-icon { background: linear-gradient(135deg, #ff0000, #ff5500); }
+
+  .card-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .card-icon svg { width: 26px; height: 26px; fill: #fff; }
+
+  .card-platform {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .card-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    margin-bottom: 0.8rem;
+  }
+
+  .card-desc {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: rgba(240,236,228,0.55);
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 1.5rem;
+  }
+
+  .card-cta {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text);
+    opacity: 0.5;
+    transition: opacity 0.3s, gap 0.3s;
+  }
+  .social-card:hover .card-cta { opacity: 1; gap: 0.8rem; }
+  .card-cta svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+  .card-count {
+    display: flex; align-items: baseline; gap: 0.35rem;
+    margin-bottom: 1.2rem;
+  }
+  .count-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.03em;
+    line-height: 1;
+  }
+  .count-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .card-instagram .count-num {
+    background: linear-gradient(135deg, #f09433, #dc2743, #bc1888);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .card-facebook .count-num { color: var(--fb); }
+  .card-youtube .count-num, .card-shorts .count-num { color: var(--yt); }
+
+  /* Quote block */
+  .quote-block {
+    max-width: 900px;
+    margin: 0 auto 5rem;
+    padding: 3.5rem 3rem;
+    position: relative;
+    text-align: center;
+  }
+  .quote-block::before, .quote-block::after {
+    content: '';
+    position: absolute; left: 50%; transform: translateX(-50%);
+    width: 80%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,60,0,0.35), transparent);
+  }
+  .quote-block::before { top: 0; }
+  .quote-block::after { bottom: 0; }
+
+  .quote-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 8rem;
+    line-height: 0.5;
+    color: var(--accent);
+    opacity: 0.18;
+    display: block;
+    margin-bottom: 1rem;
+    letter-spacing: -0.05em;
+  }
+  .quote-text {
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.4;
+    background: linear-gradient(135deg, #ffffff 0%, #ffb700 50%, #ff3c00 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.5rem;
+  }
+  .quote-author {
+    font-size: 0.7rem;
+    letter-spacing: 0.45em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .quote-author span {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.15em;
+    background: linear-gradient(135deg, var(--gold), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+  .footer-text {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* Floating particles */
+  .particles {
+    position: absolute; inset: 0;
+    pointer-events: none; z-index: 1;
+    overflow: hidden;
+  }
+  .particle {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: var(--accent);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatUp linear infinite;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(0) translateX(0); }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.3; }
+    100% { opacity: 0; transform: translateY(-100vh) translateX(30px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .social-grid { grid-template-columns: 1fr; }
+    .stats-bar { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <div class="slash"></div>
+
+  <!-- Particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="hero-tag">Sikar's Premium Vehicle Wrapping Studio</div>
+
+  <div class="hero-logo">
+    <h1>VWRAPS</h1>
+    <span class="city">Sikar • Rajasthan</span>
+  </div>
+
+  <div class="hero-divider"></div>
+
+  <p class="hero-sub">Premium Vehicle Wraps &amp; Custom Detailing<br>Follow Us Across All Platforms</p>
+
+  <div class="hero-cta">
+    <a href="#social" class="cta-btn">Follow Now</a>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="section" style="padding-bottom: 0;">
+  <div class="quote-block">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">Your car is a canvas.<br>We turn it into a masterpiece.</p>
+    <p class="quote-author">— <span>Vwraps Sikar</span> &nbsp;•&nbsp; Sikar, Rajasthan</p>
+  </div>
+</div>
+
+<!-- SOCIAL LINKS -->
+<section class="social-section" id="social">
+  <div class="section" style="padding: 0 2rem;">
+    <div class="section-label">Find Us Online</div>
+    <h2 class="section-title">Follow Vwraps<br>Everywhere</h2>
+  </div>
+
+  <div class="social-grid">
+
+    <!-- Instagram -->
+    <a href="hhttps://www.instagram.com/vwrapssikar/" target="_blank" rel="noopener" class="social-card card-instagram">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      </div>
+      <span class="card-platform">Instagram</span>
+      <div class="card-name">Vwraps Sikar</div>
+      <div class="card-count">
+        <span class="count-num">137K+</span>
+        <span class="count-label">Followers</span>
+      </div>
+      <p class="card-desc">Behind-the-scenes wraps, reels, customer transformations &amp; daily stories.</p>
+      <div class="card-cta">
+        Follow
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/vwrapssikar" target="_blank" rel="noopener" class="social-card card-facebook">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+      </div>
+      <span class="card-platform">Facebook Page</span>
+      <div class="card-name">Vwraps Sikar</div>
+      <div class="card-count">
+        <span class="count-num">115K+</span>
+        <span class="count-label">Followers</span>
+      </div>
+      <p class="card-desc">Updates, promotions, customer reviews &amp; wrap showcases on our official page.</p>
+      <div class="card-cta">
+        Like Page
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+    </a>
+
+    <!-- YouTube -->
+    <a href="https://www.youtube.com/@VwrapsSikar" target="_blank" rel="noopener" class="social-card card-youtube">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+      </div>
+      <span class="card-platform">YouTube Channel</span>
+      <div class="card-name">Vwraps Sikar</div>
+      <div class="card-count">
+        <span class="count-num">615K+</span>
+        <span class="count-label">Subscribers</span>
+      </div>
+      <p class="card-desc">Full wrap transformation videos, tutorials &amp; exclusive wrap reveals.</p>
+      <div class="card-cta">
+        Subscribe
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+    </a>
+
+    <!-- YouTube Shorts -->
+    <a href="https://www.youtube.com/@VwrapsShorts" target="_blank" rel="noopener" class="social-card card-shorts">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M17.77 10.32l-1.2-.5L18 9.06a3.74 3.74 0 0 0-6.6-3.56l-3.8 7a3.74 3.74 0 0 0 6.6 3.56l.2-.37 1.54.63a1.5 1.5 0 0 0 1.95-.84 1.5 1.5 0 0 0-.12-1.16zm-1.5 1.45l-2.5-1.02-.52.97-1.2-.5.54-1-1.67-.68.5-.93 1.67.68.51-.94 2.5 1.02zm-8.3-1.84l1.2-2.22v-.01l1.84-3.4a2.24 2.24 0 0 1 4.16.5l-7.2 5.13zm1.93 3.55a2.24 2.24 0 0 1-1.94-3.36l1.2.5-.5.93 2.5 1.02-.5.94a2.28 2.28 0 0 1-.76-.03z"/></svg>
+      </div>
+      <span class="card-platform">YouTube Shorts</span>
+      <div class="card-name">VwrapsShorts</div>
+      <div class="card-count">
+        <span class="count-num">200K+</span>
+        <span class="count-label">Subscribers</span>
+      </div>
+      <p class="card-desc">Quick wrap clips, 60-second transformations &amp; fast-cut detailing content.</p>
+      <div class="card-cta">
+        Watch Shorts
+        <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">VWRAPS SIKAR</div>
+  <p class="footer-text">Sikar, Rajasthan &nbsp;•&nbsp; Premium Vehicle Wrapping</p>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+  });
+  function animateRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform += ' scale(1.5)';
+      ring.style.width = '52px'; ring.style.height = '52px';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '36px'; ring.style.height = '36px';
+    });
+  });
+
+  // Particles
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.bottom = '-10px';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    p.style.width = p.style.height = (1 + Math.random() * 3) + 'px';
+    p.style.opacity = Math.random() * 0.8;
+    container.appendChild(p);
+  }
+
+  // Smooth scroll
+  document.querySelector('.cta-btn').addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector('#social').scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
